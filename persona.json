@@ -1,0 +1,72 @@
+{
+ "name": "koubo-default",
+ "renoise": {
+  "note": "云端 Renoise 路线保留为可选项，不写死：本地 ComfyUI 可用时默认走本地；用户点名云端或本地不可用时才走本条。需要 Renoise 账号与积分，生成前先报价等确认。reference_material 为云端路线的形象引用（material:<id>），用云端前按 references/new-avatar.md 上传形象拿到 id 填入。",
+  "reference_material": ""
+ },
+ "look": "数字人口播默认形象：自然面对镜头像和老朋友聊天一样讲述，表情轻松，眼神温和；纯白色背景，干净平整，画面里没有任何家具与杂物；中景构图，取到胸口以上，人物居中；写实照片质感，柔和光线",
+ "voice": {
+  "engine": "local-tts",
+  "description": "a warm, steady, natural voice like chatting with an old friend",
+  "install_hint": "声音样本与主播形象均不随包附带（属个人资产）：首次使用按 references/new-avatar.md 用自己的照片做形象、自备 12–20 秒干声 + 逐字文本，填入 comfy.hosts.<你的主播名>。",
+  "speed_cps": 3.85,
+  "note": "实测预估秒数 = 字数/3.85 + 1.2s（含首尾静音），单段 ≤10s"
+ },
+ "model": {
+  "name": "minimax-h3-local",
+  "cloud_model": "grok-video-1.5",
+  "ratio": "9:16",
+  "full_shot_resolution": "736x1280",
+  "pip_shot_resolution": "672x1216",
+  "max_seconds": 15,
+  "price_per_second": {
+   "720p": 17,
+   "480p": 10
+  },
+  "note": "本地 H3 reference 单遍链路，16GB 显存已实测跑通。price_per_second 是云端 Renoise Grok Video 1.5 的参考价（云端路线才用），按实际报价改。"
+ },
+ "acts": {
+  "full": "面对镜头像和老朋友聊天一样自然讲述，表情轻松自然，眼神温和，娓娓道来",
+  "pip": "平静讲解，微微点头，偶尔低头像看屏幕，小幅度指点手势",
+  "vlog": "轻松生活分享，自然的小幅度歪头和点头，偶尔抬手做一个随意的动作",
+  "depth": "中景构图，头顶两侧留背景（供文字在人身后图形用），沉稳自信的讲述"
+ },
+ "prompt_template": "The host in {ref} talks straight into the camera, same framing, plain white background as the reference, like an old friend chatting naturally {purpose}: {act}. Locked-off camera, no zoom. He speaks Mandarin Chinese, clearly lip-synced, in a {voice}:\n“{line}”\nSound: only his voice and quiet room tone, no music, no subtitles, no on-screen text.",
+ "disclosure": "内容由 AI 数字人演绎",
+ "other_hosts": {},
+ "languages_tested": {
+  "zh": "中文口播为主",
+  "note": "换语言前先小样验证口型与转写"
+ },
+ "comfy": {
+  "note": "本地 ComfyUI 流程：TTS 克隆配音 → MiniMax H3 Reference to Video（口型跟配音走）→ 原配音合回。16GB 显存实测跑通。主播形象与声音样本由用户自备（见 references/new-avatar.md），不随包附带任何人的肖像/声音。",
+  "url": "http://127.0.0.1:8188",
+  "workflows": {
+   "tts": "comfy/tts_clone.api.json",
+   "video": "comfy/h3_r2v_audio.api.json"
+  },
+  "fps": 30,
+  "max_line_seconds": 10.0,
+  "tail_seconds": 0.3,
+  "tts_model": "Qwen/Qwen3-TTS-12Hz-1.7B-Base",
+  "prompt_template": "subject_definitions:\n  <Subject 1> is the {who} in <Picture 1>: {look}.\n  <Audio 1> is the complete spoken {lang} vocal track of <Subject 1> (S1), {voice}.\n\nsummary:\n  [reference generation + audio reuse] The target video is a single continuous {framing} talking-head shot of {purpose}, with lip movements precisely synchronized to <Audio 1>, which is reused as the complete final audio track.\n\nretention_analysis:\n  <Subject 1> (appears in [Shot 1]): fully_preserved - face, hairstyle, outfit, framing and lighting stay identical to <Picture 1>.\n  <Audio 1>: fully_copy - <Audio 1> is reused 1:1 as the target video's complete final audio track, and every syllable drives the matching mouth shape of <Subject 1>.\n\ndetailed_description:\n  [Shot 1] {shot_desc} (<Subject 1>) speaks {lang} with lips, jaw and tongue clearly lip-synced to every syllable of <Audio 1>: [{lang_tag}] {line} {act}. {camera} During any silent pause in <Subject 1>'s lips rest gently closed. After the last word <Subject 1> closes <Subject 1>'s lips into a soft smile and holds eye contact until the final frame. No subtitles, no captions, no on-screen text.\n\noverall_soundscape: Only <Audio 1> is heard, with quiet indoor room tone underneath; no added sound effects.\n\nnon_diegetic_music: None.",
+  "hosts": {
+   "default": {
+    "note": "模板占位：复制本段改成你的主播（avatar=你的形象图路径，voice_ref=你的 12–20 秒干声，voice_ref_text=与干声逐字一致的文本）。形象制作见 references/new-avatar.md。",
+    "avatar": "",
+    "size": [736, 1280],
+    "voice_ref": "",
+    "voice_ref_text": "",
+    "who": "a friendly host talking to camera",
+    "pron": "he",
+    "poss": "his",
+    "framing": "locked-off vertical medium shot from waist up",
+    "look": "数字人口播默认形象：自然面对镜头像和老朋友聊天一样讲述；纯白背景，中景取到胸口以上，人物居中，写实照片质感",
+    "voice": "a warm, steady, natural voice like chatting with an old friend",
+    "shot_desc": "A locked-off vertical medium shot of <Subject 1>, framed from the waist up exactly as in <Picture 1>, plain clean white background with no furniture or objects. He looks straight into the lens with warm eye contact and a relaxed, friendly smile.",
+    "camera": "Locked-off camera on a tripod, no zoom, no cuts.",
+    "look_person": "数字人口播默认形象描述"
+   }
+  }
+ }
+}
