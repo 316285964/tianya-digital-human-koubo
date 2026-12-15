@@ -1,6 +1,6 @@
 ---
 slug: tianya-digital-human-koubo
-displayName: 天涯·数字人口播
+displayName: 天涯数字人口播
 version: 1.0.0
 summary: 用你自己的数字人形象做口播视频，本地 ComfyUI 路线不花积分
 name: tianya-digital-human-koubo
