@@ -1,5 +1,8 @@
 # tianya-digital-human-koubo
 
+[![skills.sh](https://skills.sh/b/316285964/tianya-digital-human-koubo)](https://skills.sh/316285964/tianya-digital-human-koubo)
+[![License: MIT](https://img.shields.io/badge/License-MIT-yellow.svg)](LICENSE.md)
+
 用固定的数字人形象做口播视频。本地 ComfyUI 路线不花积分；云端 Renoise 路线先报价等确认。
 
 ## 快速开始
