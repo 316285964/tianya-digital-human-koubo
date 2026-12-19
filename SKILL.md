@@ -1,8 +1,8 @@
 ---
 slug: tianya-digital-human-koubo
 displayName: 天涯数字人口播
-version: 1.0.0
-summary: 用你自己的数字人形象做口播视频，本地 ComfyUI 路线不花积分
+version: 1.0.3
+summary: 用你自己的数字人形象做口播视频，本地 ComfyUI 路线不花积分（v1.0.3 修正版）
 name: tianya-digital-human-koubo
 agent_created: true
 description: 用固定的数字人形象（自备形象的数字人 / 用户本人数字人 / 猫狗角色）做口播视频。生成有两条路线：本地 ComfyUI（形象参考图 + 声音参考直接喂 MiniMax H3，H3 一步生成口型同步的数字人口播视频，Qwen Image 场景图、Music 3 配乐，不花积分；检测到 127.0.0.1:8188 就默认走本地）或云端 Renoise Grok Video 1.5（先报价、用户确认才生成）。先按内容推荐剪辑风格让用户选（小林式解说 / 网红花字口播 / 发布解读 / 保姆级教程 / 多主播多语言），自动套上从 MrBeast、MKBHD、影视飓风、Johnny Harris、Vox、半佛、差评等头部博主拆出来的 48 个包装组件（开场钩子、数字钉子、文字在人身后的景深字、证据截图、地图路线、弹幕、投票、复盘板…），再写稿 → 切段 → 生成 → 逐段回听 → 对齐 → Remotion 剪辑出片 → 默认做封面（16:9 / 9:16 / 3:4）并接成成片首帧。触发：在本地做个口播、本地做口播、做个口播、用我的显卡做口播、本地数字人口播、不花积分做口播、用开源模型做数字人、用我的数字人讲这段、数字人口播、让数字人说、用数字人 Skill、数字人带货 / 解读 / 教程 / 种草视频、做成小林说那样、加花字、加包装 / 加地图 / 加弹幕 / 开场加预告 / 文字放在人身后、做成 MrBeast 那种节奏、有哪些包装手法。不用于：换一个全新形象（先按 references/new-avatar.md 做形象）、冒充真人。
@@ -188,3 +188,6 @@ download_results 拿链接 → 整理成 `urls.txt`（每行 `<taskId>.<ext> <ur
 - references/edit-styles.md：各剪辑工程的入口文件和声音统一做法
 - references/cover.md：封面 cover.json 字段、三种比例的版式、首帧接法
 - UPSTREAM_NOTICE.md / THIRD_PARTY.md：上游技能署名与第三方组件许可（分发必带）
+
+
+
